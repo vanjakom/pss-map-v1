@@ -1,0 +1,69 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Планинарски савез Србије - мапа - документација</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <style>
+      body {
+	  font-family: arial;
+      }
+      #content {
+	  width: 1200px;
+      }
+      /* markdown hand-wrapped/justified to 80 chars per line ( extra
+	 spaces between words to reach the line width ) - needs a
+	 monospace font ( equal char width, so 80 chars lines up to a
+	 flush right edge ) and white-space: pre-wrap ( otherwise the
+	 browser collapses the justification spaces down to one ) */
+      #content p, #content li {
+	  font-family: monospace;
+	  white-space: pre-wrap;
+      }
+      #content h1 {
+	  font-size: 1.6em;
+      }
+      #content h2 {
+	  font-size: 1.3em;
+      }
+      #content pre {
+	  background-color: #f0f0f0;
+	  padding: 10px;
+	  /* 80ch, not fit-content - content is hand-wrapped to 80 chars
+	     or less per line, so a fixed 80-character width ( "ch" is
+	     exactly one character's width in the current font ) keeps
+	     every pre block the same width regardless of how short its
+	     own shortest/narrowest line happens to be */
+	  width: 80ch;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content">Учитавање...</div>
+    <script type="text/javascript">
+      // ?document=dataset/iso_planic.md renders documentation/dataset/iso_planic.md
+      // ( path relative to this page, document param must not escape this
+      // directory via ../ )
+      let contentDiv = document.getElementById("content")
+      let document_ = new URLSearchParams(window.location.search).get("document")
+      if (document_ == null) {
+	  contentDiv.innerText = "Параметар document није прослеђен."
+      } else if (document_.indexOf("..") != -1) {
+	  contentDiv.innerText = "Параметар document није исправан."
+      } else {
+	  fetch(document_ + ".md").then(function(response) {
+	      if (!response.ok) {
+		  throw new Error(response.status)
+	      }
+	      return response.text()
+	  }).then(function(markdown) {
+	      // breaks: true - respect single line breaks as <br> ( e.g.
+	      // markdown hand-wrapped to 80 chars ) instead of marked's
+	      // default of collapsing them into the paragraph's reflow
+	      contentDiv.innerHTML = marked.parse(markdown, {breaks: true})
+	  }).catch(function(error) {
+	      contentDiv.innerText = "Неуспело учитавање: " + document_ + ".md"
+	  })
+      }
+    </script>
+  </body>
+</html>
