@@ -26,7 +26,7 @@ MIT лиценцом.
 Подаци  из  Регистра планинарских терена Планинарског савеза Србије су увезени у
 OSM у склопу пројеката ПСС стазе [6] и Одржавање пешачких стаза Србије [7].
 
-[1] https://staze.pss.rs/documentation/render.html?document=prijavi-problem  
+[1] [prijavi-problem.md](render.html?document=prijavi-problem)  
 [2] https://github.com/vanjakom/osm-pss-integration/  
 [3] https://wiki.openstreetmap.org/wiki/Serbia/Projekti/Vodic_za_planinare  
 [4] https://wiki.openstreetmap.org/wiki/Serbia/Beleske/Planinari_i_OSM  

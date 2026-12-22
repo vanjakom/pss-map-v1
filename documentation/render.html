@@ -50,6 +50,7 @@
       } else if (document_.indexOf("..") != -1) {
 	  contentDiv.innerText = "Параметар document није исправан."
       } else {
+	  document.title = document_ + ".md"
 	  fetch(document_ + ".md").then(function(response) {
 	      if (!response.ok) {
 		  throw new Error(response.status)
