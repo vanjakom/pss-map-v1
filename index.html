@@ -399,7 +399,20 @@
       }
       
       let trailsLayer = L.featureGroup()
-      addOverlayFn(trailsLayer, "Регистар планинарских терена")
+      // not addOverlayFn - re-adding trailsLayer via the generic handler
+      // would leave every trail's permanent tooltip open regardless of
+      // zoom ( Leaflet opens a permanent tooltip automatically once its
+      // layer is added to the map ), bypassing adjustTooltipFn's zoom
+      // gate until the next zoomend - so re-assert it here right after
+      // addTo instead of waiting for that
+      addLayerInputFn("tereni_layers", "checkbox", trailsLayer, "Регистар планинарских терена", function(event) {
+	  if (event.target.checked) {
+	      trailsLayer.addTo(map)
+	      adjustTooltipFn()
+	  } else {
+	      map.removeLayer(trailsLayer)
+	  }
+      }, false)
       trailsLayer.addTo(map)
 
       // markers use "marker-body" property for popup html, same convention
@@ -631,9 +644,14 @@
 	      trail.infoDiv.style.background = colorSelected
 	      trail.infoDiv.scrollIntoView()
 	      trail.feature.setStyle(trailStyleFn)
-	      // ensure selected is on top
+	      // ensure selected is on top - addLayer re-opens this trail's
+	      // permanent tooltip regardless of zoom ( same Leaflet default
+	      // behavior as re-checking "Регистар планинарских терена", see
+	      // there ), so re-assert the zoom gate right after instead of
+	      // waiting for the next zoomend
 	      trailsLayer.removeLayer(trail.feature)
 	      trailsLayer.addLayer(trail.feature)
+	      adjustTooltipFn()
 	      // only move the view if the trail isn't at least partially
 	      // visible already - avoids yanking the view for a trail the
 	      // user can already see part of. checks actual line points
@@ -715,6 +733,11 @@
 		  trailsLayer.removeLayer(trail.feature)
 	      }
 	  }
+	  // addLayer above re-opens each newly shown trail's permanent
+	  // tooltip regardless of zoom ( same Leaflet default behavior as
+	  // re-checking "Регистар планинарских терена"/selecting a trail,
+	  // see there ), so re-assert the zoom gate once here
+	  adjustTooltipFn()
 	  adjustNavigationFn()
 	  updateFilterBarFn()
       }
@@ -967,7 +990,7 @@
 	      infoDiv.innerHTML = trail.properties.name +
 		  " <a href='javascript:void(0)' onclick=\"fitTrailFn('" + pssRef + "', event)\">[прикажи]</a>"
 	      infoDiv.innerHTML += "</br>"
-	      infoDiv.innerHTML += "Ознака стазе: " + pssRef
+	      infoDiv.innerHTML += "Ознака терена: " + pssRef
 	      infoDiv.innerHTML += "</br>"
 	      let area = areaPrefixFn(pssRef)
 	      if (area != null) {

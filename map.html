@@ -197,9 +197,14 @@
 	      trail.infoDiv.style.background = colorSelected
 	      trail.infoDiv.scrollIntoView()
 	      trail.feature.setStyle(trailStyleFn)
-	      // ensure selected is on top
+	      // ensure selected is on top - addLayer re-opens this trail's
+	      // permanent tooltip regardless of zoom ( same Leaflet default
+	      // behavior as re-checking "Регистар планинарских терена", see
+	      // there ), so re-assert the zoom gate right after instead of
+	      // waiting for the next zoomend
 	      trailsLayer.removeLayer(trail.feature)
 	      trailsLayer.addLayer(trail.feature)
+	      adjustTooltipFn()
 	      // only move the view if the trail isn't at least partially
 	      // visible already - avoids yanking the view for a trail the
 	      // user can already see part of. checks actual line points
@@ -409,7 +414,7 @@
 	      infoDiv.innerHTML = trail.properties.name +
 		  " <a href='javascript:void(0)' onclick=\"fitTrailFn('" + pssRef + "', event)\">[прикажи]</a>"
 	      infoDiv.innerHTML += "</br>"
-	      infoDiv.innerHTML += "Ознака стазе: " + pssRef
+	      infoDiv.innerHTML += "Ознака терена: " + pssRef
 	      infoDiv.innerHTML += "</br>"
 	      if (trail.properties.network == "iwn") {
 		  infoDiv.innerHTML += "Европски пешачки пут"
@@ -453,6 +458,16 @@
 	  map.on("moveend", adjustNavigationFn)
 	  map.on("moveend", stateSetFn)
 	  map.on("zoomend", adjustTooltipFn)
+	  // re-checking "Регистар планинарских терена" via the layers
+	  // control re-adds every trail layer, and Leaflet opens a
+	  // permanent tooltip automatically once its layer is added to the
+	  // map, bypassing adjustTooltipFn's zoom gate until the next
+	  // zoomend - re-assert it here instead of waiting for that
+	  map.on("overlayadd", function(event) {
+	      if (event.layer === trailsLayer) {
+		  adjustTooltipFn()
+	      }
+	  })
 
 	  // add support to get location
 	  var mousedownInterval;
