@@ -15,6 +15,9 @@
 сагласност  да  се подаци користе за потребе Комисије за планинарске терене и да
 се увезу у OSM [3].
 
+Скуп  података са детаљним описима и фотографијама објављен је у кљизи Планине и
+планински врвови Србије у издању KOMSHE [4].
+
 ## Сагласност
 
 Сагласност за коришћење скупа податакa добијена је 28. новембра 2026. године.
@@ -52,4 +55,5 @@ Iso
 [1] https://pss.rs/planine-srbije/  
 [2] https://pss.rs/planine-srbije/  
 [3] https://wiki.openstreetmap.org/wiki/Serbia/Projekti/Iso_Planic_Planinski_vrhovi  
+[4] https://komshe.com/sr/product/planine-i-planinski-vrhovi-u-srbiji/  
 

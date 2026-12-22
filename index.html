@@ -1,7 +1,7 @@
 <html>
   <head>
     <meta charset="UTF-8">
-    <title>Планинарски савез Србије - мапа</title>
+    <title>ПСС КПТ - Терени</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css" integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA==" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js" integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA==" crossorigin=""></script>
     <style>
@@ -12,22 +12,100 @@
 	  white-space: nowrap;
 	  overflow: hidden;
       }
-      
+      /* #content's white-space: nowrap is inherited by everything under
+	 #map, including Leaflet popups - without this override a popup's
+	 maxWidth has no effect since the text itself refuses to wrap */
+      .leaflet-popup-content {
+	  white-space: normal;
+      }
+
       #map {
 	  position: absolute;
 	  left: 0px;
 	  top: 0px;
 	  right: 300px;
-	  bottom: 20px;
+	  bottom: 0px;
 	  cursor: crosshair;
       }
-      #navigation {
+      #panel {
 	  position: absolute;
 	  top: 0px;
 	  right: 0px;
-	  bottom: 20px;
+	  bottom: 0px;
 	  width: 300px;
-	  overflow-y: scroll;	  
+      }
+      #tabs {
+	  display: flex;
+	  position: absolute;
+	  right: 0px;
+	  bottom: 0px;
+	  left: 0px;
+	  height: 30px;
+	  border-top: 1px solid #808080;
+      }
+      .tab {
+	  flex: 1;
+	  line-height: 30px;
+	  text-align: center;
+	  cursor: pointer;
+	  background-color: #E6E6E6;
+      }
+      .tab_selected {
+	  background-color: #BFBFBF;
+	  font-weight: bold;
+      }
+      .tab_content {
+	  display: none;
+	  position: absolute;
+	  top: 0px;
+	  right: 0px;
+	  bottom: 31px;
+	  left: 0px;
+	  overflow-y: scroll;
+      }
+      .tab_content_selected {
+	  display: block;
+      }
+      .panel_section {
+	  padding: 5px;
+	  margin-top: 10px;
+	  white-space: normal;
+      }
+      .layer_row {
+	  display: table;
+	  width: 100%;
+	  border-bottom: 1px solid #d0d0d0;
+      }
+      .layer_row:hover {
+	  background-color: #d9d9d9;
+      }
+      .layer_cell {
+	  display: table-cell;
+	  padding: 4px 2px;
+	  vertical-align: middle;
+      }
+      .layer_cell_name {
+	  cursor: pointer;
+	  width: 100%;
+      }
+      .layer_cell_zoom {
+	  cursor: pointer;
+	  width: 20px;
+	  text-align: center;
+      }
+      .layer_section_header {
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: center;
+      }
+      .add_track_button {
+	  cursor: pointer;
+	  width: 28px;
+	  height: 28px;
+	  line-height: 1;
+	  padding: 0;
+	  font-size: 18px;
+	  font-weight: bold;
       }
       .navigation_trail {
 	  widht: 300px;
@@ -38,32 +116,212 @@
 	  white-space: pre-wrap;
 	  word-wrap: break-word;
       }
-      #status {
-	  padding-left: 10px;
-	  position: absolute;
-	  right: 0px;
-	  left: 0px;
-	  bottom: 0px;
-	  height: 20px;
-	  overflow-y: scroll;
+      .filter_entry {
+	  background-color: #FFEEAA;
+	  padding: 5px;
+	  margin-bottom: 5px;
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: center;
       }
-    </style>      
+      .filter_entry a {
+	  text-decoration: none;
+	  cursor: pointer;
+      }
+    </style>
   </head>
   <body>
     <div id="content">
       <div id="map"></div>
-      <div id="navigation"></div>
-      <div id="status">
-	верзија: <a href="documentation/version.html" target="_blank">1.1(20260925)</a>, <a href="trail-list.html" target="_blank">регистар стаза</a>, <a href="documentation/index.html" target="_blank">документација</a>, <a href="documentation/index.html#issues" target="_blank">пријави проблем</a>
+      <div id="panel">
+	<div id="tabs">
+	  <div class="tab" data-tab="routes">Стазе</div>
+	  <div class="tab" data-tab="layers">Слојеви</div>
+	  <div class="tab" data-tab="about">Помоћ</div>
+	</div>
+	<div class="tab_content" id="tab_routes">
+	  <div id="filterBar"></div>
+	  <div id="navigation"></div>
+	</div>
+	<div class="tab_content" id="tab_layers">
+	  <div class="panel_section" id="base_layers"><b>Подлога</b></div>
+	  <div class="panel_section" id="tereni_layers">
+	    <div class="layer_section_header">
+	      <b>Терени</b>
+	      <button type="button" id="tereni_documentation_button" class="add_track_button" title="Документација">📖</button>
+	    </div>
+	  </div>
+	  <div class="panel_section" id="vrhovi_layers">
+	    <div class="layer_section_header">
+	      <b>Исо Планић - Планински врхови</b>
+	      <button type="button" id="vrhovi_documentation_button" class="add_track_button" title="Документација">📖</button>
+	    </div>
+	  </div>
+	  <div class="panel_section" id="track_layers">
+	    <div class="layer_section_header">
+	      <b>Трагови</b>
+	      <button type="button" id="load_track_button" class="add_track_button" title="Додај траг">+</button>
+	    </div>
+	    <input type="file" id="load_track_input" accept=".gpx,.geojson,.json" multiple style="display:none">
+	  </div>
+	</div>
+	<div class="tab_content" id="tab_about">
+	  <div class="panel_section">
+	    <b>Планинарски савез Србије</b><br/>
+	    <b>Комисија за планинарске терене</b><br/>
+	    <b>Прегледна мапа терена</b><br/><br/>
+	    
+	    <a href="documentation/tereni-spisak.html" target="_blank">списак терена</a><br/>
+	    <a href="documentation/klub-tereni-spisak.html" target="_blank">списак терена по клубу</a><br/>
+	    <a href="documentation/predeli-spisak.html" target="_blank">списак предела</a><br/>
+	    </br>
+	    <a href="documentation/render.html?document=staze-pss-rs" target="_blank">О staze.pss.rs</a><br/>
+	    <a href="documentation/render.html?document=prijavi-problem" target="_blank">пријави проблем</a><br/>
+	    <br/>
+	    верзија: <a href="documentation/render.html?document=verzija" target="_blank">2.0(20261218)</a><br/>
+	  </div>
+	</div>
       </div>
     </div>
     <script type="text/javascript">
       let map = L.map("map", {maxBoundsViscosity: 1.0})
       map.setMaxBounds ([[-90,-180],[90,180]])
+      L.control.scale({position: "bottomleft", metric: true, imperial: false}).addTo(map)
 
-      let layers = L.control.layers()
-      layers.addTo(map)
+
+      // right panel tabs, routes ( trails visible on map ), layers ( replaces
+      // Leaflet layers control ) and about
+      let showTabFn = function(name) {
+	  document.querySelectorAll(".tab").forEach(function(tab) {
+	      tab.classList.toggle("tab_selected", tab.dataset.tab == name)
+	  })
+	  document.querySelectorAll(".tab_content").forEach(function(content) {
+	      content.classList.toggle("tab_content_selected", content.id == "tab_" + name)
+	  })
+      }
+      document.querySelectorAll(".tab").forEach(function(tab) {
+	  tab.onclick = function() {
+	      showTabFn(tab.dataset.tab)
+	  }
+      })
+      showTabFn("routes")
+
+      // layers tab, base layers are exclusive ( radio ), overlays are
+      // independent ( checkbox ), inputs are synced with map once all
+      // layers are registered, see syncLayersFn
+      var layerInputs = []
+      // fits the view to the layer's data - base layers ( tiles ) have no
+      // meaningful bounds, only overlay/track layers pass zoomable
+      let zoomToLayerFn = function(layer) {
+	  try {
+	      let bounds = layer.getBounds()
+	      if (bounds && bounds.isValid()) {
+		  map.fitBounds(bounds)
+	      }
+	  } catch (e) {}
+      }
+      let addLayerInputFn = function(containerId, type, layer, name, onChangeFn, zoomable) {
+	  let row = document.createElement("div")
+	  row.className = "layer_row"
+
+	  let label = document.createElement("label")
+	  label.className = "layer_cell layer_cell_name"
+	  let input = document.createElement("input")
+	  input.type = type
+	  input.name = containerId
+	  input.onchange = onChangeFn
+	  label.appendChild(input)
+	  label.appendChild(document.createTextNode(" " + name))
+	  row.appendChild(label)
+
+	  if (zoomable) {
+	      let zoom = document.createElement("div")
+	      zoom.className = "layer_cell layer_cell_zoom"
+	      zoom.title = "прикажи на мапи"
+	      zoom.textContent = "🔍"
+	      zoom.onclick = function() {
+		  zoomToLayerFn(layer)
+	      }
+	      row.appendChild(zoom)
+	  }
+
+	  document.getElementById(containerId).appendChild(row)
+	  layerInputs.push({input: input, layer: layer})
+      }
+      var baseLayers = []
+      let addBaseLayerFn = function(layer, name) {
+	  baseLayers.push(layer)
+	  addLayerInputFn("base_layers", "radio", layer, name, function() {
+	      baseLayers.forEach(function(other) {
+		  if (other != layer && map.hasLayer(other)) {
+		      map.removeLayer(other)
+		  }
+	      })
+	      layer.addTo(map)
+	  }, false)
+      }
+      // 20261222: reads copyright/license/attribution straight out of a
+      // fetched dataset/*.geojson into the layer's own Leaflet
+      // `attribution` option - single source of truth, no duplicating the
+      // text in the JS. Layer may already be on the map by the time its
+      // fetch resolves ( default-checked overlay ), so the attribution
+      // control is refreshed directly in that case rather than relying on
+      // a later addTo/removeLayer to pick the option up.
+      let setLayerAttributionFn = function(layer, data) {
+	  if (data.attribution == null) {
+	      return
+	  }
+	  layer.options.attribution = data.attribution
+	  if (map.hasLayer(layer)) {
+	      map.attributionControl.addAttribution(data.attribution)
+	  }
+      }
+      let addOverlayFn = function(layer, name, zoomable) {
+	  addLayerInputFn("tereni_layers", "checkbox", layer, name, function(event) {
+	      if (event.target.checked) {
+		  layer.addTo(map)
+	      } else {
+		  map.removeLayer(layer)
+	      }
+	  }, !!zoomable)
+      }
+      let addVrhoviOverlayFn = function(layer, name) {
+	  addLayerInputFn("vrhovi_layers", "checkbox", layer, name, function(event) {
+	      if (event.target.checked) {
+		  layer.addTo(map)
+	      } else {
+		  map.removeLayer(layer)
+	      }
+	  }, true)
+      }
+      // user-loaded gpx/geojson tracks, listed separately after "Терени"/
+      // "Исо Планић - Планински врхови"
+      let addTrackLayerFn = function(layer, name) {
+	  addLayerInputFn("track_layers", "checkbox", layer, name, function(event) {
+	      if (event.target.checked) {
+		  layer.addTo(map)
+	      } else {
+		  map.removeLayer(layer)
+	      }
+	  }, true)
+      }
+      let syncLayersFn = function() {
+	  layerInputs.forEach(function(entry) {
+	      entry.input.checked = map.hasLayer(entry.layer)
+	  })
+      }
       
+      let osmRSTile = L.tileLayer(
+	  'https://ue.cache.osmsrbija.iz.rs/cir/{z}/{x}/{y}.png',
+	  {
+	      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+	      maxZoom: 21,
+	      bounds: [[-90,-180],[90,180]],
+	      noWrap: true
+	  })
+      addBaseLayerFn(osmRSTile, "OpenStreetMap Србија")
+      osmRSTile.addTo(map)
+
       let osmTile = L.tileLayer(
 	  'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
 	  {
@@ -72,18 +330,7 @@
 	      bounds: [[-90,-180],[90,180]],
 	      noWrap: true
 	  })
-      layers.addBaseLayer(osmTile, "OpenStreetMap")
-      osmTile.addTo(map)
-
-      let osmRSTile = L.tileLayer(
-	  'http://ue.cache.osmsrbija.iz.rs/cir/{z}/{x}/{y}.png',
-	  {
-	      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-	      maxZoom: 21,
-	      bounds: [[-90,-180],[90,180]],
-	      noWrap: true
-	  })
-      layers.addBaseLayer(osmRSTile, "OpenStreetMap Србија")
+      addBaseLayerFn(osmTile, "OpenStreetMap")
 
       let openTopoTile = L.tileLayer(
 	  'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',
@@ -93,7 +340,7 @@
 	      bounds: [[-90,-180],[90,180]],
 	      noWrap: true
 	  })
-      layers.addBaseLayer(openTopoTile, "OpenTopoMap")
+      addBaseLayerFn(openTopoTile, "OpenTopoMap")
       
       // trails are kept by ref ( PSS unique id )
       // for each trail following object is created
@@ -110,6 +357,13 @@
       
       var trails = {}
       var selectedTrailId = null
+      // #club / #area narrow down which trails are shown - null means no
+      // filter. set from the hash in stateResetFn, re-applied to
+      // trailsLayer by applyTrailFilterFn, and carried forward by
+      // stateSetFn so they survive every hash rewrite ( map move, trail
+      // select ) instead of being silently dropped
+      var clubFilter = null
+      var areaFilter = null
 
       let colorSelected = "#ffff00"
       let colorTrail = "#e60000"
@@ -125,10 +379,10 @@
 	      weight = selected ? 10 : 6
 	      color = selected ? colorSelected : colorEPath
 	  } else if (trailId.startsWith("T")) {
-	      weight = selected ? 10 : 4
+	      weight = selected ? 10 : 6
 	      color = selected ? colorSelected : colorTransversal
 	  } else {
-	      weight = selected ? 10 : 2
+	      weight = selected ? 10 : 4
 	      color = selected ? colorSelected : colorTrail
 	  }
 	  return {
@@ -142,14 +396,18 @@
       }
       
       let trailsLayer = L.featureGroup()
-      layers.addOverlay(trailsLayer, "Регистар планинарских терена")
+      addOverlayFn(trailsLayer, "Регистар планинарских терена")
       trailsLayer.addTo(map)
 
       // markers use "marker-body" property for popup html, same convention
       // as clj-geo.visualization.map/geojson-style-extended-layer
+      let nepravilnostIcon = L.icon({
+	  iconUrl: "https://vanjakom.github.io/trek-mate-pins/blue_and_grey/view.grey.png",
+	  iconSize: [25, 25]
+      })
       let nepravilnostiLayer = L.geoJSON(null, {
 	  pointToLayer: function(feature, latlng) {
-	      return L.marker(latlng)
+	      return L.marker(latlng, {icon: nepravilnostIcon})
 	  },
 	  onEachFeature: function(feature, layer) {
 	      if (feature.properties && feature.properties["marker-body"]) {
@@ -157,9 +415,207 @@
 	      }
 	  }
       })
-      layers.addOverlay(nepravilnostiLayer, "Неправилности")
+      addOverlayFn(nepravilnostiLayer, "Неправилности", true)
 
-      let selectTrailFn = function(trailId) {
+      // PSS administrative regions ( dataset/kpt-regije.geojson, copied
+      // from dataset/pss.rs/website/regions.geojson - fetched live from
+      // pss.rs by osm-pss-integration.job.pss/crawl-website ), outline
+      // only, flat magenta stroke rather than per-feature "color"
+      let kptRegijeLayer = L.geoJSON(null, {
+	  style: function(feature) {
+	      return {
+		  color: "#FF00FF",
+		  weight: 4,
+		  fill: false
+	      }
+	  },
+	  onEachFeature: function(feature, layer) {
+	      layer.bindPopup(feature.properties.name)
+	  }
+      })
+      addOverlayFn(kptRegijeLayer, "КПТ регије")
+
+      // PSS KPT predeli ( see osm-pss-integration.job.staze/extract-kpt-predeli
+      // ), single layer/checkbox - "trails" property ( present only when
+      // the predeo has at least one registered trail ) only affects the
+      // popup content, not whether the marker is shown
+      let kptPredeliIcon = L.icon({
+	  iconUrl: "https://vanjakom.github.io/trek-mate-pins/blue_and_grey/footpath.grey.png",
+	  iconSize: [25, 25]
+      })
+      let kptPredeliPopupFn = function(feature) {
+	  let properties = feature.properties
+	  var html = "<b>" + properties.name + "</b></br>"
+	  html += properties.region + " (" + properties.ref + ")"
+	  if (properties.trails != null && properties.trails.length > 0) {
+	      html += "</br>Стазе: " + properties.trails.join(", ")
+	  }
+	  return html
+      }
+      let kptPredeliLayer = L.geoJSON(null, {
+	  pointToLayer: function(feature, latlng) {
+	      return L.marker(latlng, {icon: kptPredeliIcon})
+	  },
+	  onEachFeature: function(feature, layer) {
+	      // explicit maxWidth - long "trails" lists ( e.g. ref 7-9 has
+	      // 16 ) otherwise grow the popup past the map/marker
+	      layer.bindPopup(kptPredeliPopupFn(feature), {maxWidth: 220})
+	  }
+      })
+      addOverlayFn(kptPredeliLayer, "КПТ предели", true)
+
+      // iso_planic planinski vrhovi, one geojson/overlay per region ( see
+      // osm-pss-integration.job.staze/extract-planinski-vrhovi ), slug
+      // matches the region-group property / dataset filename
+      let vrhoviRegions = [
+	  ["vojvodina", "Војводина"],
+	  ["sumadija", "Шумадија"],
+	  ["zapadna-srbija", "Западна Србија"],
+	  ["jugozapadna-srbija", "Југозападна Србија"],
+	  ["istocna-srbija-sever", "Источна Србија - север"],
+	  ["istocna-srbija-jug", "Источна Србија - југ"],
+	  ["jugoistocna-srbija-zapad", "Југоисточна Србија - запад"],
+	  ["jugoistocna-srbija-istok", "Југоисточна Србија - исток"],
+	  ["kopaonicka-grupa", "Копаоничка група"],
+	  ["kosovo-i-metohija", "Косово и Метохија"]
+      ]
+      // summarized properties only - name, mountain, elevation
+      let vrhPopupFn = function(feature) {
+	  let properties = feature.properties
+	  var html = "<b>" + (properties.name != null ? properties.name : properties.mountain) + "</b></br>"
+	  html += properties.mountain
+	  if (properties.elevation != null) {
+	      html += "</br>" + properties.elevation + " m"
+	  }
+	  return html
+      }
+      // served over githubio, not raw.githubusercontent.com - see
+      // https://github.com/vanjakom/trek-mate-pins
+      let vrhIcon = L.icon({
+	  iconUrl: "https://vanjakom.github.io/trek-mate-pins/blue_and_grey/summit.grey.png",
+	  iconSize: [25, 25]
+      })
+      var vrhoviLayers = {}
+      vrhoviRegions.forEach(function(entry) {
+	  let slug = entry[0]
+	  let label = entry[1]
+	  let layer = L.geoJSON(null, {
+	      pointToLayer: function(feature, latlng) {
+		  return L.marker(latlng, {icon: vrhIcon})
+	      },
+	      onEachFeature: function(feature, layer) {
+		  layer.bindPopup(vrhPopupFn(feature))
+	      }
+	  })
+	  vrhoviLayers[slug] = layer
+	  addVrhoviOverlayFn(layer, label)
+      })
+
+      syncLayersFn()
+
+      // user-loaded custom tracks ( "Додај траг" ), gpx or geojson, one
+      // overlay per loaded file, listed under "Трагови" - multiple files
+      // can be loaded, one after another or selected together
+      let trackColors = ["#ff8800", "#00aa00", "#0088ff", "#aa00aa", "#aa5500", "#008888"]
+      var trackCount = 0
+      // minimal gpx -> geojson, trk/trkpt as LineString per track,
+      // wpt as Point - enough for a custom track/waypoint file, not a full
+      // gpx reader
+      let gpxToGeoJsonFn = function(text) {
+	  let dom = new DOMParser().parseFromString(text, "text/xml")
+	  var features = []
+	  dom.querySelectorAll("trk").forEach(function(trk) {
+	      var coordinates = []
+	      trk.querySelectorAll("trkpt").forEach(function(trkpt) {
+		  coordinates.push([
+		      parseFloat(trkpt.getAttribute("lon")),
+		      parseFloat(trkpt.getAttribute("lat"))])
+	      })
+	      if (coordinates.length > 0) {
+		  let nameEl = trk.querySelector("name")
+		  features.push({
+		      type: "Feature",
+		      properties: {name: nameEl ? nameEl.textContent : null},
+		      geometry: {type: "LineString", coordinates: coordinates}
+		  })
+	      }
+	  })
+	  dom.querySelectorAll("wpt").forEach(function(wpt) {
+	      let nameEl = wpt.querySelector("name")
+	      features.push({
+		  type: "Feature",
+		  properties: {name: nameEl ? nameEl.textContent : null},
+		  geometry: {
+		      type: "Point",
+		      coordinates: [
+			  parseFloat(wpt.getAttribute("lon")),
+			  parseFloat(wpt.getAttribute("lat"))]
+		  }
+	      })
+	  })
+	  return {type: "FeatureCollection", features: features}
+      }
+      let loadTrackFileFn = function(file) {
+	  let reader = new FileReader()
+	  reader.onload = function() {
+	      var data
+	      try {
+		  if (file.name.toLowerCase().endsWith(".gpx")) {
+		      data = gpxToGeoJsonFn(reader.result)
+		  } else {
+		      data = JSON.parse(reader.result)
+		  }
+	      } catch (e) {
+		  alert("Неуспело учитавање " + file.name + ": " + e.message)
+		  return
+	      }
+	      let color = trackColors[trackCount % trackColors.length]
+	      trackCount += 1
+	      let layer = L.geoJSON(data, {
+		  style: {color: color, weight: 4},
+		  pointToLayer: function(feature, latlng) {
+		      let marker = L.circleMarker(latlng, {color: color, radius: 6})
+		      if (feature.properties && feature.properties.name) {
+			  marker.bindPopup(feature.properties.name)
+		      }
+		      return marker
+		  }
+	      })
+	      addTrackLayerFn(layer, file.name)
+	      layer.addTo(map)
+	      syncLayersFn()
+	      try {
+		  if (layer.getBounds().isValid()) {
+		      map.fitBounds(layer.getBounds())
+		  }
+	      } catch (e) {}
+	  }
+	  reader.readAsText(file)
+      }
+      document.getElementById("load_track_button").onclick = function() {
+	  document.getElementById("load_track_input").click()
+      }
+      document.getElementById("vrhovi_documentation_button").onclick = function() {
+	  window.open("documentation/render.html?document=iso-planic-planinski-vrhovi", "_blank")
+      }
+      document.getElementById("tereni_documentation_button").onclick = function() {
+	  window.open("documentation/render.html?document=kpt-tereni", "_blank")
+      }
+      document.getElementById("load_track_input").onchange = function(event) {
+	  for (let i = 0; i < event.target.files.length; i++) {
+	      loadTrackFileFn(event.target.files[i])
+	  }
+	  event.target.value = ""
+      }
+
+      // keepZoom is true when the current view was explicitly positioned
+      // via a #map= hash param - in that case selecting a trail that isn't
+      // visible only pans to its center, it never changes the zoom level.
+      // without an explicit #map=, selecting an off-screen trail zooms to
+      // fit it instead. click-driven selection ( nav list, marker click,
+      // [прикажи] ) always omits keepZoom, keeping the original zoom-to-fit
+      // behavior for direct interaction
+      let selectTrailFn = function(trailId, keepZoom) {
 	  let previousSelectedTrailId = selectedTrailId
 	  selectedTrailId = trailId
 	  if (previousSelectedTrailId != null) {
@@ -201,25 +657,115 @@
 		  trailVisible = false
 	      }
 	      if (!trailVisible) {
-		  map.fitBounds(trail.feature.getBounds())
+		  if (keepZoom) {
+		      map.panTo(trail.feature.getBounds().getCenter())
+		  } else {
+		      map.fitBounds(trail.feature.getBounds())
+		  }
 	      }
 	  }
+	  // explicit sync, not left to the "moveend" listener alone - if
+	  // the newly selected trail is already visible the view doesn't
+	  // move at all, so moveend never fires and the hash would keep
+	  // showing the previously selected trail
+	  stateSetFn()
       }
-      // reduces a club/operator name to the same anchor form used by
-      // osm-pss-integration.job.staze/create-trail-list-club-html: lowercase,
-      // diacritics transliterated, everything else stripped
-      let simplifyClubFn = function(club) {
-	  if (club == null) {
-	      return ""
+
+      // club is matched on the raw operator string, case-insensitively -
+      // no ascii-slug transliteration ( operator is Latin for most trails
+      // but Cyrillic for many transversals, e.g. "ПК Рунолист" - a slug
+      // that only transliterates Latin diacritics strips Cyrillic
+      // entirely, collapsing every Cyrillic operator to the same "" and
+      // matching it against unrelated trails with no operator at all )
+      // area is purely derived from the trail's own ref - no separate
+      // "area" property/lookup needed. ref format is
+      // "<region>-<mountain>-<redni broj>" ( e.g. "7-22-4" ), same
+      // <region>-<mountain> prefix a pss-kpt-predeli.dot predeo uses as its
+      // own |ref| - so "#area=7-22" matches every trail starting "7-22-".
+      // transversals/E-paths ( "T-1-3" / "E7-6" ) never match any area
+      // filter, since they legitimately span more than one by nature
+      let matchesFilterFn = function(trail) {
+	  if (clubFilter != null &&
+	      (trail.properties.operator == null ||
+	       trail.properties.operator.toLowerCase() != clubFilter.toLowerCase())) {
+	      return false
 	  }
-	  return club
-	      .toLowerCase()
-	      .replaceAll("č", "c")
-	      .replaceAll("ć", "c")
-	      .replaceAll("š", "s")
-	      .replaceAll("ž", "z")
-	      .replaceAll("đ", "dj")
-	      .replace(/[^a-z]/g, "")
+	  if (areaFilter != null && !trail.properties.ref.startsWith(areaFilter + "-")) {
+	      return false
+	  }
+	  return true
+      }
+      // re-applies clubFilter/areaFilter to trailsLayer's current membership
+      // - trails are always fetched/built once, filtering only toggles
+      // whether each one is currently added to the map ( adjustNavigationFn
+      // already only lists layers present in trailsLayer, so this also
+      // drives the navigation list and the "fit to all loaded trails"
+      // default view for free )
+      let applyTrailFilterFn = function() {
+	  for (let pssRef in trails) {
+	      let trail = trails[pssRef]
+	      let shouldShow = matchesFilterFn(trail)
+	      let isShown = trailsLayer.hasLayer(trail.feature)
+	      if (shouldShow && !isShown) {
+		  trailsLayer.addLayer(trail.feature)
+	      } else if (!shouldShow && isShown) {
+		  trailsLayer.removeLayer(trail.feature)
+	      }
+	  }
+	  adjustNavigationFn()
+	  updateFilterBarFn()
+      }
+
+      // returns the "<region>-<mountain>" prefix of a plain trail ref
+      // ( e.g. "7-22-4" -> "7-22" ), or null for transversals/E-paths -
+      // same shape matchesFilterFn's area check relies on
+      let areaPrefixFn = function(ref) {
+	  let match = ref.match(/^(\d+-\d+)-\d+$/)
+	  return match ? match[1] : null
+      }
+
+      let filterBarDiv = document.getElementById("filterBar")
+      let updateFilterBarFn = function() {
+	  filterBarDiv.innerHTML = ""
+	  if (areaFilter != null) {
+	      let div = document.createElement("div")
+	      div.className = "filter_entry"
+	      div.innerHTML = "<span>Филтер: " + areaFilter + "</span>" +
+		  "<a href='javascript:void(0)' onclick=\"clearAreaFilterFn(event)\">✕</a>"
+	      filterBarDiv.appendChild(div)
+	  }
+	  if (clubFilter != null) {
+	      let div = document.createElement("div")
+	      div.className = "filter_entry"
+	      div.innerHTML = "<span>Филтер: " + clubFilter + "</span>" +
+		  "<a href='javascript:void(0)' onclick=\"clearClubFilterFn(event)\">✕</a>"
+	      filterBarDiv.appendChild(div)
+	  }
+      }
+      // bound to window since invoked from inline onclick attributes
+      window.setAreaFilterFn = function(area, event) {
+	  event.stopPropagation()
+	  areaFilter = area
+	  applyTrailFilterFn()
+	  stateSetFn()
+      }
+      window.setClubFilterFn = function(club, event) {
+	  event.stopPropagation()
+	  clubFilter = club
+	  applyTrailFilterFn()
+	  stateSetFn()
+      }
+      window.clearAreaFilterFn = function(event) {
+	  event.stopPropagation()
+	  areaFilter = null
+	  applyTrailFilterFn()
+	  stateSetFn()
+      }
+      window.clearClubFilterFn = function(event) {
+	  event.stopPropagation()
+	  clubFilter = null
+	  applyTrailFilterFn()
+	  stateSetFn()
       }
 
       let parseHashParamsFn = function() {
@@ -228,7 +774,11 @@
 	      let splits = window.location.hash.substring(1).split("&")
 	      for (let index in splits) {
 		  let pair = splits[index].split("=")
-		  params[pair[0]] = pair[1]
+		  try {
+		      params[pair[0]] = decodeURIComponent(pair[1])
+		  } catch (e) {
+		      params[pair[0]] = pair[1]
+		  }
 	      }
 	  }
 	  return params
@@ -241,6 +791,12 @@
 	  if (selectedTrailId != null) {
 	      hash += "&trail=" + selectedTrailId
 	  }
+	  if (clubFilter != null) {
+	      hash += "&club=" + encodeURIComponent(clubFilter)
+	  }
+	  if (areaFilter != null) {
+	      hash += "&area=" + encodeURIComponent(areaFilter)
+	  }
 	  window.location.hash = hash
 	  console.log("state set: " + hash)
       }
@@ -249,32 +805,42 @@
 	      console.log("state reset: " + window.location.hash)
 	      var params = parseHashParamsFn()
 
-	      // apply the explicit map position first ( or the default view,
-	      // if none given - map.setView must run unconditionally here,
-	      // other hash params ( e.g. club ) can be present without a
-	      // map= position, and later code assumes the view is set ),
-	      // then select the trail - selectTrailFn only refits the view
-	      // if the trail isn't visible in whatever view is already
-	      // active, so it needs the map position applied before it runs
-	      if (params["map"] != null) {
+	      clubFilter = params["club"] != null ? params["club"] : null
+	      areaFilter = params["area"] != null ? params["area"] : null
+	      applyTrailFilterFn()
+
+	      // apply the explicit map position first ( if given ), then
+	      // select the trail. an explicit #map= means the trail
+	      // selection below should only pan to center on the trail,
+	      // never change this zoom. when there's no #map= but a trail
+	      // is requested, the view is deliberately left unset here -
+	      // map.setView'ing to the whole-Serbia default first would
+	      // make selectTrailFn's "already visible" check (it compares
+	      // against the current view) succeed at that zoom level for
+	      // almost any trail, which skips the zoom-to-trail fitBounds
+	      // entirely. leaving the view unset makes that check throw
+	      // ( caught, treated as not visible ), so it reliably zooms in
+	      let mapParamSet = params["map"] != null
+	      if (mapParamSet) {
 		  let fields = params["map"].split("/")
 		  let zoom = parseInt(fields[0])
 		  let longitude = parseFloat(fields[1])
 		  let latitude = parseFloat(fields[2])
 
 		  map.setView([latitude, longitude], zoom)
-	      } else if (params["trail"] == null && trailsLayer.getBounds().isValid()) {
-		  // no explicit position and no specific trail requested -
-		  // fit to whatever trails actually got loaded ( respects
-		  // clubFilter, since filtered-out trails are never added
-		  // to trailsLayer )
-		  map.fitBounds(trailsLayer.getBounds())
-	      } else {
-		  // default to Serbia
-		  map.setView([44.41599, 21.08276], 8)
+	      } else if (params["trail"] == null) {
+		  if (trailsLayer.getBounds().isValid()) {
+		      // no explicit position and no specific trail requested -
+		      // fit to whatever trails are currently shown ( respects
+		      // clubFilter/areaFilter )
+		      map.fitBounds(trailsLayer.getBounds())
+		  } else {
+		      // default to Serbia
+		      map.setView([44.41599, 21.08276], 8)
+		  }
 	      }
 
-	      selectTrailFn(params["trail"])
+	      selectTrailFn(params["trail"], mapParamSet)
 	  } else {
 	      console.log("ignore state reset")
 	      ignoreStateUpdate = false
@@ -331,9 +897,21 @@
 	  }
       }
       let adjustNavigationFn = function () {
+	  // the view can still be unset at this point ( stateResetFn calls
+	  // applyTrailFilterFn, which calls this, before positioning the
+	  // map when a #trail= with no #map= is being restored - see its
+	  // own comment ) - map.getBounds() throws in that case, caught
+	  // here the same way selectTrailFn guards its own visibility
+	  // check; moveend re-runs this once the view is actually set
+	  var mapBounds
+	  try {
+	      mapBounds = map.getBounds()
+	  } catch (e) {
+	      return
+	  }
 	  navigationDiv.innerHTML = ""
 	  trailsLayer.eachLayer(function (layer) {
-	      if (map.getBounds().intersects(layer.getBounds())) {
+	      if (mapBounds.intersects(layer.getBounds())) {
 		  navigationDiv.appendChild(trails[layer.pssRef].infoDiv)
 	      }
 	  })
@@ -344,13 +922,6 @@
 	      trail.infoDiv.scrollIntoView()
 	  }
       }
-
-      // e.g. ?club=ostracukapd - only trails whose operator ( club )
-      // simplifies to this value are shown. query param, not hash, since
-      // it's a static filter applied once at load, not live view state -
-      // stateSetFn rewrites the hash from scratch on every map move/trail
-      // select, which would silently drop it if it lived there
-      let clubFilter = new URLSearchParams(window.location.search).get("club")
 
       // unconditional zoom-to-fit, unlike selectTrailFn which only refits
       // the view if the trail isn't already at least partially visible -
@@ -370,14 +941,11 @@
 	  }
 	  // sort trails
 	  trailsOrder.sort(trailSortFn)
-	  
+	  setLayerAttributionFn(trailsLayer, data)
+
 	  for (let index in trailsOrder) {
 	      let trail = trailsOrder[index]
 	      let pssRef = trail.properties.ref
-
-	      if (clubFilter != null && simplifyClubFn(trail.properties.operator) != clubFilter) {
-		  continue
-	      }
 
 	      let trailFeature = L.geoJSON(trail)
 	      trailFeature.setStyle(trailStyleFn)
@@ -398,6 +966,12 @@
 	      infoDiv.innerHTML += "</br>"
 	      infoDiv.innerHTML += "Ознака стазе: " + pssRef
 	      infoDiv.innerHTML += "</br>"
+	      let area = areaPrefixFn(pssRef)
+	      if (area != null) {
+		  infoDiv.innerHTML += "Предео: " + area +
+		      " <a href='javascript:void(0)' onclick=\"setAreaFilterFn('" + area + "', event)\">[Филтрирај]</a>"
+		  infoDiv.innerHTML += "</br>"
+	      }
 	      if (trail.properties.network == "iwn") {
 		  infoDiv.innerHTML += "Европски пешачки пут"
 		  infoDiv.innerHTML += "</br>"
@@ -409,11 +983,20 @@
 		  infoDiv.innerHTML += "</br>"		  
 	      }
 	      if (trail.properties.operator != null) {
-		  infoDiv.innerHTML += "Друштво: " + trail.properties.operator
+		  // escaped for the single-quoted JS string literal below -
+		  // operator is raw, unlike pssRef/area, and club names can
+		  // contain an apostrophe
+		  let clubAttr = trail.properties.operator.replace(/'/g, "\\'")
+		  infoDiv.innerHTML += "Друштво: " + trail.properties.operator +
+		      " <a href='javascript:void(0)' onclick=\"setClubFilterFn('" + clubAttr + "', event)\">[Филтрирај]</a>"
 		  infoDiv.innerHTML += "</br>"
 	      }
 	      if (trail.properties.distance != null) {
 		  infoDiv.innerHTML += "Дужина: " + trail.properties.distance
+		  infoDiv.innerHTML += "</br>"
+	      }
+	      if (trail.properties.status != null) {
+		  infoDiv.innerHTML += "Статус: " + trail.properties.status
 		  infoDiv.innerHTML += "</br>"
 	      }
 	      infoDiv.innerHTML += "<a href='" + trail.properties["website"] + "' target='_blank'>ПСС</a>"
@@ -429,6 +1012,7 @@
 	      }
 
 	      trailFeature.on("click", function() {
+		  showTabFn("routes")
 		  selectTrailFn(pssRef)		  
 		  console.log(trail.properties.name)
 	      })
@@ -476,6 +1060,31 @@
 	  res => res.json()
       ).then(function (data) {
 	  nepravilnostiLayer.addData(data)
+	  setLayerAttributionFn(nepravilnostiLayer, data)
+      })
+
+      fetch("dataset/kpt-predeli.geojson").then(
+	  res => res.json()
+      ).then(function (data) {
+	  kptPredeliLayer.addData(data)
+	  setLayerAttributionFn(kptPredeliLayer, data)
+      })
+
+      fetch("dataset/kpt-regije.geojson").then(
+	  res => res.json()
+      ).then(function (data) {
+	  kptRegijeLayer.addData(data)
+	  setLayerAttributionFn(kptRegijeLayer, data)
+      })
+
+      vrhoviRegions.forEach(function(entry) {
+	  let slug = entry[0]
+	  fetch("dataset/iso-planic-planinski-vrhovi/" + slug + ".geojson").then(
+	      res => res.json()
+	  ).then(function (data) {
+	      vrhoviLayers[slug].addData(data)
+	      setLayerAttributionFn(vrhoviLayers[slug], data)
+	  })
       })
       </script>
   </body>
