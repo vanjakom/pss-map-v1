@@ -1,4 +1,9 @@
 {"type":"FeatureCollection",
+ "copyright":"© Исо Планић",
+ "license":
+ "Коришћење ограничено за потребе ПСС КПТ сагласношћу аутора, редистрибуција и измене нису дозвољене",
+ "attribution":
+ "<a href=\"documentation\/render.html?document=iso-planic-planinski-vrhovi\">Исо Планић уз помоћ Планинарског савеза Србије<\/a>",
  "features":
  [{"type":"Feature",
    "properties":

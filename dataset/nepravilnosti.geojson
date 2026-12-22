@@ -94,4 +94,8 @@
    "properties":
    {"marker-body":
     "<a href='https:\/\/www.openstreetmap.org\/relation\/11097832' target='_blank'>https:\/\/www.openstreetmap.org\/relation\/11097832<\/a>"},
-   "geometry":{"type":"Point", "coordinates":[21.8912, 43.75127]}}]}
+   "geometry":{"type":"Point", "coordinates":[21.8912, 43.75127]}}],
+ "copyright":"© Планинарски савез Србије",
+ "license":"CC-BY-ND-4.0",
+ "attribution":
+ "&copy; <a href=\"https:\/\/creativecommons.org\/licenses\/by-nd\/4.0\/\">Планинарски савез Србије<\/a>"}

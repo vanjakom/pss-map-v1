@@ -1,5 +1,9 @@
 {"type":"FeatureCollection",
  "source":"PSS KPT, OSM",
+ "copyright":"© Планинарски савез Србије",
+ "license":"CC-BY-ND-4.0",
+ "attribution":
+ "&copy; <a href=\"https:\/\/creativecommons.org\/licenses\/by-nd\/4.0\/\">Планинарски савез Србије<\/a>",
  "features":
  [{"type":"Feature",
    "properties":
@@ -756,7 +760,7 @@
     "ref":"4-23",
     "lat":43.8295,
     "lon":21.56045,
-    "trails":["4-23-2"]},
+    "trails":["4-23-1", "4-23-2"]},
    "geometry":{"type":"Point", "coordinates":[21.56045, 43.8295]}},
   {"type":"Feature",
    "properties":
