@@ -11,7 +11,8 @@
     "stroke":"#FF0000",
     "network":"lwn",
     "distance":"1.1 km",
-    "ref":"4-27-4"},
+    "ref":"4-27-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -47,7 +48,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.4 km",
-    "ref":"4-48-4"},
+    "ref":"4-48-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -268,7 +270,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8 km",
-    "ref":"1-4-2"},
+    "ref":"1-4-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -410,7 +413,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.0 km",
-    "ref":"3-14-2"},
+    "ref":"3-14-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -714,7 +718,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.2 km",
-    "ref":"4-49-2"},
+    "ref":"4-49-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -868,7 +873,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.8",
-    "ref":"7-15-4"},
+    "ref":"7-15-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -1020,7 +1026,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9 km",
-    "ref":"2-16-1"},
+    "ref":"2-16-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -1190,7 +1197,8 @@
     "stroke":"#FF0000",
     "network":"nwn",
     "distance":"44 km",
-    "ref":"T-3-2"},
+    "ref":"T-3-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -2254,7 +2262,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.7 km",
-    "ref":"4-86-6"},
+    "ref":"4-86-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -2498,7 +2507,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.3 km",
-    "ref":"6-14-1"},
+    "ref":"6-14-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -2707,7 +2717,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13 km",
-    "ref":"4-31-6"},
+    "ref":"4-31-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -2980,7 +2991,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.6 km",
-    "ref":"5-17-2"},
+    "ref":"5-17-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -3134,7 +3146,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7.7",
-    "ref":"7-22-1"},
+    "ref":"7-22-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -3304,7 +3317,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.4",
-    "ref":"7-9-6"},
+    "ref":"7-9-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -3614,7 +3628,8 @@
     "network":"rwn",
     "status":"отворен терен",
     "distance":"5.1km",
-    "ref":"7-27-2"},
+    "ref":"7-27-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -3758,7 +3773,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.6 km",
-    "ref":"5-19-1"},
+    "ref":"5-19-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -4097,7 +4113,8 @@
     "stroke":"#FF0000",
     "network":"nwn",
     "distance":"38.1",
-    "ref":"T-2-36"},
+    "ref":"T-2-36",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -4750,7 +4767,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.2 km",
-    "ref":"4-47-2"},
+    "ref":"4-47-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -5023,7 +5041,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"26.5 km",
-    "ref":"2-13-1"},
+    "ref":"2-13-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -5730,7 +5749,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"2-16-2"},
+    "ref":"2-16-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -5820,7 +5840,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7 km",
-    "ref":"4-33-1"},
+    "ref":"4-33-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -5947,7 +5968,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.4 km",
-    "ref":"5-12-14"},
+    "ref":"5-12-14",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -6304,7 +6326,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.5 km",
-    "ref":"4-4-4"},
+    "ref":"4-4-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -6377,7 +6400,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":null,
-    "ref":"3-20-7"},
+    "ref":"3-20-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -6779,7 +6803,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.5 km",
-    "ref":"3-8-1"},
+    "ref":"3-8-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -6985,7 +7010,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"15 km",
-    "ref":"4-23-2"},
+    "ref":"4-23-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -7392,7 +7418,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3 km",
-    "ref":"4-33-6"},
+    "ref":"4-33-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -7437,7 +7464,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.3 km",
-    "ref":"4-27-9"},
+    "ref":"4-27-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -7744,7 +7772,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"25.4 km",
-    "ref":"3-8-2"},
+    "ref":"3-8-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -8246,7 +8275,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13",
-    "ref":"7-9-10"},
+    "ref":"7-9-10",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -8382,7 +8412,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"19 km",
-    "ref":"1-4-5"},
+    "ref":"1-4-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -8659,7 +8690,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8 km",
-    "ref":"4-27-5"},
+    "ref":"4-27-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -8788,7 +8820,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.8 km",
-    "ref":"4-33-5"},
+    "ref":"4-33-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -9040,7 +9073,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"2.5 km",
-    "ref":"3-28-1"},
+    "ref":"3-28-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -9118,7 +9152,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.5 km",
-    "ref":"4-4-3"},
+    "ref":"4-4-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -9669,7 +9704,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.5 km",
-    "ref":"2-14-21"},
+    "ref":"2-14-21",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -9924,7 +9960,8 @@
     "stroke":"#FF0000",
     "network":"nwn",
     "distance":"23",
-    "ref":"T-3-7"},
+    "ref":"T-3-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -10455,7 +10492,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8 km",
-    "ref":"7-47-1"},
+    "ref":"7-47-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -10633,7 +10671,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.3 km",
-    "ref":"1-1-2"},
+    "ref":"1-1-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -10812,7 +10851,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"29.5 km",
-    "ref":"T-3-13"},
+    "ref":"T-3-13",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -11335,7 +11375,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"4.6km",
-    "ref":"3-5-2"},
+    "ref":"3-5-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -11425,7 +11466,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.4",
-    "ref":"7-9-3"},
+    "ref":"7-9-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -11647,7 +11689,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.6",
-    "ref":"7-9-2"},
+    "ref":"7-9-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -11891,7 +11934,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"21 km",
-    "ref":"4-31-12"},
+    "ref":"4-31-12",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -12215,7 +12259,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.13 km",
-    "ref":"2-3-2"},
+    "ref":"2-3-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -12456,7 +12501,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"20 km",
-    "ref":"3-14-7"},
+    "ref":"3-14-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -12981,7 +13027,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16 km",
-    "ref":"4-47-6"},
+    "ref":"4-47-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -13325,7 +13372,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.5 km",
-    "ref":"4-49-4"},
+    "ref":"4-49-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -13454,7 +13502,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.0 km",
-    "ref":"4-45-4"},
+    "ref":"4-45-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -13682,7 +13731,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.3 km",
-    "ref":"4-48-3"},
+    "ref":"4-48-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -13891,7 +13941,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.4 km",
-    "ref":"3-28-3"},
+    "ref":"3-28-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -14005,7 +14056,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16.7",
-    "ref":"7-9-9"},
+    "ref":"7-9-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -14267,7 +14319,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.54 km",
-    "ref":"5-17-1"},
+    "ref":"5-17-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -14507,7 +14560,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"20.7 km",
-    "ref":"1-2-2"},
+    "ref":"1-2-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -14751,7 +14805,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"35.0 km",
-    "ref":"4-4-1"},
+    "ref":"4-4-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -15397,7 +15452,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.9 km",
-    "ref":"5-12-5"},
+    "ref":"5-12-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -15605,7 +15661,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.5km",
-    "ref":"5-9-1"},
+    "ref":"5-9-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -15862,7 +15919,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.6 km",
-    "ref":"4-4-5"},
+    "ref":"4-4-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -16105,7 +16163,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"15.2km",
-    "ref":"5-66-2"},
+    "ref":"5-66-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -16689,7 +16748,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.7 km",
-    "ref":"4-27-7"},
+    "ref":"4-27-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -16977,7 +17037,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.3 km",
-    "ref":"4-48-1"},
+    "ref":"4-48-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -17397,7 +17458,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.9 km",
-    "ref":"4-27-8"},
+    "ref":"4-27-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -17760,7 +17822,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13 km",
-    "ref":"7-1-2"},
+    "ref":"7-1-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -18084,7 +18147,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"21 km",
-    "ref":"4-53-1"},
+    "ref":"4-53-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -18507,7 +18571,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.3 km",
-    "ref":"7-15-2"},
+    "ref":"7-15-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -18793,7 +18858,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.6 km",
-    "ref":"2-3-1"},
+    "ref":"2-3-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -19062,7 +19128,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.9 km",
-    "ref":"1-13-2"},
+    "ref":"1-13-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -19365,7 +19432,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"2.45 km",
-    "ref":"3-28-5"},
+    "ref":"3-28-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -19429,7 +19497,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.9",
-    "ref":"5-12-20"},
+    "ref":"5-12-20",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -19731,7 +19800,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.8 km",
-    "ref":"3-18-1"},
+    "ref":"3-18-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -19970,7 +20040,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.1 km",
-    "ref":"3-22-4"},
+    "ref":"3-22-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -20150,7 +20221,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"17 km",
-    "ref":"3-32-1"},
+    "ref":"3-32-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -20568,7 +20640,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.2 km",
-    "ref":"4-31-16"},
+    "ref":"4-31-16",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -20919,7 +20992,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7 km",
-    "ref":"5-11-2"},
+    "ref":"5-11-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -21070,7 +21144,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"2 km",
-    "ref":"2-3-7"},
+    "ref":"2-3-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -21149,7 +21224,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7 km",
-    "ref":"4-29-1"},
+    "ref":"4-29-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -21318,7 +21394,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.2 km",
-    "ref":"6-21-1"},
+    "ref":"6-21-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -21661,7 +21738,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"27 km",
-    "ref":"4-33-3"},
+    "ref":"4-33-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -22146,7 +22224,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.5 km",
-    "ref":"4-4-6"},
+    "ref":"4-4-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -22416,7 +22495,8 @@
     "stroke":"#FF0000",
     "network":"nwn",
     "distance":"32 km",
-    "ref":"T-1-3"},
+    "ref":"T-1-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -22976,7 +23056,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16.8 km",
-    "ref":"4-31-7"},
+    "ref":"4-31-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -23302,7 +23383,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.7 km",
-    "ref":"3-28-4"},
+    "ref":"3-28-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -23468,7 +23550,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"11 km",
-    "ref":"4-42-2"},
+    "ref":"4-42-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -23664,7 +23747,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.5km",
-    "ref":"5-66-1"},
+    "ref":"5-66-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -23915,7 +23999,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.8 km",
-    "ref":"5-12-16"},
+    "ref":"5-12-16",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -24148,7 +24233,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3.4",
-    "ref":"5-12-23"},
+    "ref":"5-12-23",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -24228,7 +24314,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"15 km",
-    "ref":"1-4-3"},
+    "ref":"1-4-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -24338,7 +24425,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.1 km",
-    "ref":"4-31-1"},
+    "ref":"4-31-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -24470,7 +24558,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"33 km",
-    "ref":"2-14-19"},
+    "ref":"2-14-19",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -25425,7 +25514,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7.8 km",
-    "ref":"3-22-2"},
+    "ref":"3-22-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -25646,7 +25736,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9 km",
-    "ref":"4-31-2"},
+    "ref":"4-31-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -25842,7 +25933,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"4.35 km",
-    "ref":"5-15-2"},
+    "ref":"5-15-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -25938,7 +26030,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.7 km",
-    "ref":"5-12-6"},
+    "ref":"5-12-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -26387,7 +26480,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"2.3 km",
-    "ref":"2-3-6"},
+    "ref":"2-3-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -26478,7 +26572,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.9 km",
-    "ref":"5-12-2"},
+    "ref":"5-12-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -26664,7 +26759,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.3 km",
-    "ref":"4-37-3"},
+    "ref":"4-37-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -27007,7 +27103,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"11",
-    "ref":"6-31-1"},
+    "ref":"6-31-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -27219,7 +27316,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.3 km",
-    "ref":"4-31-11"},
+    "ref":"4-31-11",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -27420,7 +27518,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8 km",
-    "ref":"4-31-5"},
+    "ref":"4-31-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -27604,7 +27703,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6",
-    "ref":"4-39-7"},
+    "ref":"4-39-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -27778,7 +27878,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.3 km",
-    "ref":"5-12-4"},
+    "ref":"5-12-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -27989,7 +28090,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3.8 km",
-    "ref":"2-3-5"},
+    "ref":"2-3-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -28122,7 +28224,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.8 km",
-    "ref":"7-3-4"},
+    "ref":"7-3-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -28275,7 +28378,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"19.5 km",
-    "ref":"3-20-9"},
+    "ref":"3-20-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -28714,7 +28818,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"19 km",
-    "ref":"2-15-2"},
+    "ref":"2-15-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -29249,7 +29354,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10 km",
-    "ref":"7-3-5"},
+    "ref":"7-3-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -29409,7 +29515,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.5 km",
-    "ref":"5-6-2"},
+    "ref":"5-6-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -29561,7 +29668,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3.34 km",
-    "ref":"2-3-3"},
+    "ref":"2-3-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -29675,7 +29783,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.4 km",
-    "ref":"7-3-14"},
+    "ref":"7-3-14",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -29869,7 +29978,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"11 km",
-    "ref":"7-3-11"},
+    "ref":"7-3-11",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -30112,7 +30222,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"19 km",
-    "ref":"4-31-8"},
+    "ref":"4-31-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -30492,7 +30603,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"3-3-1"},
+    "ref":"3-3-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -30661,7 +30773,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7.7",
-    "ref":"7-15-3"},
+    "ref":"7-15-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -30829,7 +30942,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.7 km",
-    "ref":"2-5-6"},
+    "ref":"2-5-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -31355,7 +31469,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.3 km",
-    "ref":"3-13-1"},
+    "ref":"3-13-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -31577,7 +31692,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.9 km",
-    "ref":"7-3-6"},
+    "ref":"7-3-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -31879,7 +31995,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"17.2 km",
-    "ref":"5-12-15"},
+    "ref":"5-12-15",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -32460,7 +32577,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.3 km",
-    "ref":"7-3-9"},
+    "ref":"7-3-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -32569,7 +32687,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10 km",
-    "ref":"1-4-4"},
+    "ref":"1-4-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -32748,7 +32867,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"15.1 km",
-    "ref":"5-12-18"},
+    "ref":"5-12-18",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -33099,7 +33219,8 @@
     "network":"rwn",
     "status":"отворен терен",
     "distance":"10",
-    "ref":"7-27-3"},
+    "ref":"7-27-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -33272,7 +33393,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"1-15-1"},
+    "ref":"1-15-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -33358,7 +33480,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"2.28 km",
-    "ref":"2-3-4"},
+    "ref":"2-3-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -33423,7 +33546,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3 km",
-    "ref":"4-37-1"},
+    "ref":"4-37-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -33555,7 +33679,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.5 km",
-    "ref":"1-14-1"},
+    "ref":"1-14-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -33715,7 +33840,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.1 km",
-    "ref":"5-12-12"},
+    "ref":"5-12-12",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -33976,7 +34102,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.5",
-    "ref":"7-9-12"},
+    "ref":"7-9-12",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -34379,7 +34506,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16.8 km",
-    "ref":"5-12-7"},
+    "ref":"5-12-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -34769,7 +34897,8 @@
     "network":"rwn",
     "status":"отворен терен",
     "distance":"16.9km",
-    "ref":"7-27-1"},
+    "ref":"7-27-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -34994,7 +35123,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"11.8",
-    "ref":"7-9-8"},
+    "ref":"7-9-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -35181,7 +35311,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"20 km",
-    "ref":"3-20-11"},
+    "ref":"3-20-11",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -35536,7 +35667,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.5 km",
-    "ref":"3-14-5"},
+    "ref":"3-14-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -35813,7 +35945,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.9 km",
-    "ref":"3-22-5"},
+    "ref":"3-22-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -35978,7 +36111,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12 km",
-    "ref":"4-49-3"},
+    "ref":"4-49-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -36151,7 +36285,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.2km",
-    "ref":"4-9-2"},
+    "ref":"4-9-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -36359,7 +36494,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"7-3-7"},
+    "ref":"7-3-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -36509,7 +36645,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.9 km",
-    "ref":"7-22-2"},
+    "ref":"7-22-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -36605,7 +36742,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"15.9 km",
-    "ref":"4-33-9"},
+    "ref":"4-33-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -36963,7 +37101,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9km",
-    "ref":"4-7-2"},
+    "ref":"4-7-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -37103,7 +37242,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"1.8 km",
-    "ref":"4-33-7"},
+    "ref":"4-33-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -37152,7 +37292,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"43.5 km",
-    "ref":"7-3-15"},
+    "ref":"7-3-15",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -37955,7 +38096,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"17.6 km",
-    "ref":"5-12-8"},
+    "ref":"5-12-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -38341,7 +38483,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.5",
-    "ref":"4-31-15"},
+    "ref":"4-31-15",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -38611,7 +38754,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.0 km",
-    "ref":"3-14-3"},
+    "ref":"3-14-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -38783,7 +38927,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"22 km",
-    "ref":"5-12-1"},
+    "ref":"5-12-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -39395,7 +39540,8 @@
     "network":"rwn",
     "status":"отворен терен",
     "distance":"11.3km",
-    "ref":"7-22-4"},
+    "ref":"7-22-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -39561,7 +39707,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"4.9 km",
-    "ref":"4-31-13"},
+    "ref":"4-31-13",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -39687,7 +39834,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.5 km",
-    "ref":"3-20-3"},
+    "ref":"3-20-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -39890,7 +40038,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"17.2 km",
-    "ref":"7-3-10"},
+    "ref":"7-3-10",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -40129,7 +40278,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13 km",
-    "ref":"4-45-2"},
+    "ref":"4-45-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -40438,7 +40588,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10",
-    "ref":"5-12-25"},
+    "ref":"5-12-25",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -40657,7 +40808,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7.2 km",
-    "ref":"4-49-1"},
+    "ref":"4-49-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -40795,7 +40947,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13 km",
-    "ref":"3-20-5"},
+    "ref":"3-20-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -41060,7 +41213,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.8 km",
-    "ref":"3-34-1"},
+    "ref":"3-34-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -41317,7 +41471,8 @@
     "stroke":"#FF0000",
     "network":"nwn",
     "distance":"45",
-    "ref":"T-3-29"},
+    "ref":"T-3-29",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -42242,7 +42397,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9 km",
-    "ref":"4-31-4"},
+    "ref":"4-31-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -42441,7 +42597,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.9 km",
-    "ref":"7-3-3"},
+    "ref":"7-3-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -42836,7 +42993,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.3 km",
-    "ref":"4-47-1"},
+    "ref":"4-47-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -43008,7 +43166,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.3 km",
-    "ref":"5-12-22"},
+    "ref":"5-12-22",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -43315,7 +43474,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"19.1",
-    "ref":"2-15-1"},
+    "ref":"2-15-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -43830,7 +43990,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.3 km",
-    "ref":"7-1-1"},
+    "ref":"7-1-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -43992,7 +44153,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.4 km",
-    "ref":"3-13-2"},
+    "ref":"3-13-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -44255,7 +44417,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"4.2 km",
-    "ref":"2-3-8"},
+    "ref":"2-3-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -44386,7 +44549,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"11.5 km",
-    "ref":"4-31-14"},
+    "ref":"4-31-14",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -44695,7 +44859,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"17.3 km",
-    "ref":"5-40-1"},
+    "ref":"5-40-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -45198,7 +45363,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"15.5 km",
-    "ref":"5-12-17"},
+    "ref":"5-12-17",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -45638,7 +45804,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.2 km",
-    "ref":"4-36-2"},
+    "ref":"4-36-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -45965,7 +46132,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16.0 km",
-    "ref":"4-4-2"},
+    "ref":"4-4-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -46176,7 +46344,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"4-48-5"},
+    "ref":"4-48-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -46407,7 +46576,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"4.5km",
-    "ref":"2-16-4"},
+    "ref":"2-16-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -46520,7 +46690,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.1 km",
-    "ref":"5-12-13"},
+    "ref":"5-12-13",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -46830,7 +47001,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"17 km",
-    "ref":"3-20-8"},
+    "ref":"3-20-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -47226,7 +47398,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9 km",
-    "ref":"5-12-19"},
+    "ref":"5-12-19",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -47379,7 +47552,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.6 km",
-    "ref":"7-9-15"},
+    "ref":"7-9-15",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -47882,7 +48056,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18km",
-    "ref":"4-9-1"},
+    "ref":"4-9-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -48213,7 +48388,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"21.7 km",
-    "ref":"5-12-10"},
+    "ref":"5-12-10",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -48609,7 +48785,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.6 km",
-    "ref":"4-33-8"},
+    "ref":"4-33-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -48790,7 +48967,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.0 km",
-    "ref":"3-14-4"},
+    "ref":"3-14-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -49118,7 +49296,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"20 km",
-    "ref":"7-15-1"},
+    "ref":"7-15-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -49429,7 +49608,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"4.2 km",
-    "ref":"4-47-5"},
+    "ref":"4-47-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -49542,7 +49722,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.7 km",
-    "ref":"7-9-1"},
+    "ref":"7-9-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -49765,7 +49946,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"21 km",
-    "ref":"4-26-1"},
+    "ref":"4-26-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -50295,7 +50477,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14 km",
-    "ref":"7-3-12"},
+    "ref":"7-3-12",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -50685,7 +50868,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9 km",
-    "ref":"4-31-9"},
+    "ref":"4-31-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -50745,7 +50929,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18 km",
-    "ref":"4-42-1"},
+    "ref":"4-42-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -51083,7 +51268,8 @@
     "network":"rwn",
     "status":"привремено затворен терен",
     "distance":"3.4 km",
-    "ref":"3-28-2"},
+    "ref":"3-28-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -51166,7 +51352,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"15.3 km",
-    "ref":"1-2-1"},
+    "ref":"1-2-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -51340,7 +51527,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3.7km",
-    "ref":"3-5-1"},
+    "ref":"3-5-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -51424,7 +51612,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16 km",
-    "ref":"1-4-1"},
+    "ref":"1-4-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -51700,7 +51889,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7 km",
-    "ref":"4-37-2"},
+    "ref":"4-37-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -51878,7 +52068,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.5 km",
-    "ref":"5-12-9"},
+    "ref":"5-12-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -52141,7 +52332,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.6 km",
-    "ref":"4-27-3"},
+    "ref":"4-27-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -52209,7 +52401,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"7.9 km",
-    "ref":"4-39-4"},
+    "ref":"4-39-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -52335,7 +52528,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.5 km",
-    "ref":"6-9-1"},
+    "ref":"6-9-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -52572,7 +52766,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"13.5 km",
-    "ref":"4-39-6"},
+    "ref":"4-39-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -52756,7 +52951,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"4-27-2"},
+    "ref":"4-27-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -52890,7 +53086,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5",
-    "ref":"7-9-13"},
+    "ref":"7-9-13",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -52999,7 +53196,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3.5 km",
-    "ref":"2-16-5"},
+    "ref":"2-16-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -53083,7 +53281,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16.1 km",
-    "ref":"5-12-11"},
+    "ref":"5-12-11",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -53472,7 +53671,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"20 km",
-    "ref":"4-33-4"},
+    "ref":"4-33-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -53831,7 +54031,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18 km",
-    "ref":"2-16-3"},
+    "ref":"2-16-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -54257,7 +54458,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"9.0 km",
-    "ref":"3-14-1"},
+    "ref":"3-14-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -54471,7 +54673,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.5 km",
-    "ref":"3-8-3"},
+    "ref":"3-8-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -54739,7 +54942,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14 km",
-    "ref":"3-20-1"},
+    "ref":"3-20-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -55230,7 +55434,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.5 km",
-    "ref":"4-4-7"},
+    "ref":"4-4-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -55491,7 +55696,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"11 km",
-    "ref":"4-48-2"},
+    "ref":"4-48-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -55881,7 +56087,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14 km",
-    "ref":"4-27-1"},
+    "ref":"4-27-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -56244,7 +56451,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16.5 km",
-    "ref":"3-7-1"},
+    "ref":"3-7-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -56711,7 +56919,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.8",
-    "ref":"7-22-3"},
+    "ref":"7-22-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -56838,7 +57047,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18 km",
-    "ref":"4-47-7"},
+    "ref":"4-47-7",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -57247,7 +57457,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.8 km",
-    "ref":"3-3-3"},
+    "ref":"3-3-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -57383,7 +57594,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"3.5 km",
-    "ref":"4-47-4"},
+    "ref":"4-47-4",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -57473,7 +57685,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.6 km",
-    "ref":"3-3-2"},
+    "ref":"3-3-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -57619,7 +57832,8 @@
     "stroke":"#FF0000",
     "network":"nwn",
     "distance":"119",
-    "ref":"T-4-12"},
+    "ref":"T-4-12",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -59706,7 +59920,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"22 km",
-    "ref":"4-27-6"},
+    "ref":"4-27-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -60018,7 +60233,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16 km",
-    "ref":"1-3-1"},
+    "ref":"1-3-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -60532,7 +60748,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16 km",
-    "ref":"3-14-6"},
+    "ref":"3-14-6",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -60986,7 +61203,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16 km",
-    "ref":"5-6-1"},
+    "ref":"5-6-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -61212,7 +61430,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.9 km",
-    "ref":"5-12-21"},
+    "ref":"5-12-21",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -61510,7 +61729,8 @@
     "stroke":"#FF0000",
     "network":"lwn",
     "distance":"68.75",
-    "ref":"T-4-41"},
+    "ref":"T-4-41",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -63061,7 +63281,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.5 km",
-    "ref":"2-8-1"},
+    "ref":"2-8-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -63293,7 +63514,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"17 km",
-    "ref":"5-11-1"},
+    "ref":"5-11-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -63656,7 +63878,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.5 km",
-    "ref":"3-20-12"},
+    "ref":"3-20-12",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -63799,7 +64022,8 @@
     "stroke":"#FF0000",
     "network":"nwn",
     "distance":"45 km",
-    "ref":"T-5-8"},
+    "ref":"T-5-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -64640,7 +64864,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14 km",
-    "ref":"4-33-2"},
+    "ref":"4-33-2",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -65057,7 +65282,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"30.3 km",
-    "ref":"1-2-3"},
+    "ref":"1-2-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -65357,7 +65583,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.2",
-    "ref":"7-9-16"},
+    "ref":"7-9-16",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -65543,7 +65770,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"4.3 km",
-    "ref":"4-39-5"},
+    "ref":"4-39-5",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -65656,7 +65884,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.9 km",
-    "ref":"4-30-1"},
+    "ref":"4-30-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -66016,7 +66245,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"7-3-8"},
+    "ref":"7-3-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -66145,7 +66375,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6 km",
-    "ref":"4-45-1"},
+    "ref":"4-45-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -66283,7 +66514,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"18.4km",
-    "ref":"4-9-3"},
+    "ref":"4-9-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -66627,7 +66859,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"10.6 km",
-    "ref":"3-14-8"},
+    "ref":"3-14-8",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -66968,7 +67201,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"8.7km",
-    "ref":"4-7-3"},
+    "ref":"4-7-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -67065,7 +67299,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5.1 km",
-    "ref":"3-22-3"},
+    "ref":"3-22-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -67262,7 +67497,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"5 km",
-    "ref":"2-8-3"},
+    "ref":"2-8-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -67375,7 +67611,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"16.6 km",
-    "ref":"2-14-20"},
+    "ref":"2-14-20",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -67831,7 +68068,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"21km",
-    "ref":"6-3-9"},
+    "ref":"6-3-9",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -68233,7 +68471,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12 km",
-    "ref":"3-22-1"},
+    "ref":"3-22-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -68505,7 +68744,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"14.2 km",
-    "ref":"5-12-3"},
+    "ref":"5-12-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -68722,7 +68962,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"12.6 km",
-    "ref":"4-36-1"},
+    "ref":"4-36-1",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":
@@ -68955,7 +69196,8 @@
     "stroke":"#FF0000",
     "network":"rwn",
     "distance":"6.6 km",
-    "ref":"4-39-3"},
+    "ref":"4-39-3",
+    "has-gpx":true},
    "geometry":
    {"type":"MultiLineString",
     "coordinates":

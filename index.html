@@ -4,6 +4,7 @@
     <title>ПСС КПТ - Терени</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css" integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA==" crossorigin=""/>
     <script src="https://unpkg.com/leaflet@1.3.4/dist/leaflet.js" integrity="sha512-nMMmRyTVoLYqjP9hrbed9S+FzjZHW5gY1TWCHA5ckwXZBadntCNs8kEqAWdrb9O7rxbCaA4lKTIWjDXZxflOcA==" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet-gpx@1.7.0/gpx.js"></script>
     <style>
       ::-webkit-scrollbar {
 	  display: none;
@@ -958,6 +959,54 @@
 	  map.fitBounds(trails[pssRef].feature.getBounds())
       }
 
+      // loads a trail's own gpx track ( dataset/gpx/<ref>.gpx, same files
+      // osm-pss-integration's pipeline downloads ) via the leaflet-gpx
+      // plugin, listed under "Трагови" same as user-uploaded tracks
+      // ( addTrackLayerFn ) - not the hand-rolled gpxToGeoJsonFn used for
+      // those, a real gpx parser here since the file is trusted/known-good.
+      // one L.GPX layer per ref, re-clicking an already-loaded trail's
+      // button just zooms to it instead of loading/adding it again.
+      // bound to window since it's invoked from an inline onclick attribute.
+      // style: a plain blue line ( distinct from trailsLayer's red and
+      // kptRegijeLayer's magenta ), waypoints shown with the same
+      // blue_and_grey/location.grey.png pin used elsewhere on this map
+      // ( https://github.com/vanjakom/trek-mate-pins ) at the same 25x25
+      // size as vrhIcon, start/end markers suppressed entirely ( falsy
+      // iconUrl skips marker creation in leaflet-gpx ) since a trail's
+      // start/end isn't meaningfully different from any other point on it.
+      var trailGpxLayers = {}
+      let trailGpxWptIcon = L.icon({
+	  iconUrl: "https://vanjakom.github.io/trek-mate-pins/blue_and_grey/location.grey.png",
+	  iconSize: [25, 25]
+      })
+      window.addTrailGpxFn = function(pssRef, event) {
+	  event.stopPropagation()
+	  if (trailGpxLayers[pssRef] != null) {
+	      zoomToLayerFn(trailGpxLayers[pssRef])
+	      return
+	  }
+	  let layer = new L.GPX("dataset/gpx/" + pssRef + ".gpx", {
+	      async: true,
+	      polyline_options: {color: "#0066ff", weight: 4},
+	      marker_options: {
+		  startIconUrl: null,
+		  endIconUrl: null,
+		  shadowUrl: null,
+		  wptIcons: {"": trailGpxWptIcon}
+	      }
+	  })
+	  layer.on("loaded", function(e) {
+	      trailGpxLayers[pssRef] = layer
+	      addTrackLayerFn(layer, "Траг " + pssRef + " терена")
+	      layer.addTo(map)
+	      syncLayersFn()
+	      zoomToLayerFn(layer)
+	  })
+	  layer.on("error", function(e) {
+	      alert("Неуспело учитавање трага за " + pssRef)
+	  })
+      }
+
       fetch("dataset/trails.geojson").then(
 	  res => res.json()
       ).then(function (data) {
@@ -1023,6 +1072,10 @@
 	      }
 	      if (trail.properties.status != null) {
 		  infoDiv.innerHTML += "Статус: " + trail.properties.status
+		  infoDiv.innerHTML += "</br>"
+	      }
+	      if (trail.properties["has-gpx"]) {
+		  infoDiv.innerHTML += "<a href='javascript:void(0)' onclick=\"addTrailGpxFn('" + pssRef + "', event)\">[додај траг на мапу]</a>"
 		  infoDiv.innerHTML += "</br>"
 	      }
 	      infoDiv.innerHTML += "<a href='" + trail.properties["website"] + "' target='_blank'>ПСС</a>"

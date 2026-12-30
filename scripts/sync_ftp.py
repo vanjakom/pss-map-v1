@@ -8,12 +8,17 @@
 # `git ls-files` minus EXCLUDE_PREFIXES below - so anything untracked or
 # gitignored is never uploaded, same as what's actually in the repo.
 #
-# Credentials are not stored in this repo (it's public) - set them as
-# environment variables before running, see ~/projects/agenda/LOCAL.md:
-#   FTP_HOST (default ftp.pss.rs), FTP_USER, FTP_PASSWORD
+# Credentials are not stored in this repo (it's public) - read from the
+# PSS_RS_FTP_STAZE environment variable, a single full connection URL
+# (ftp://<user>:<password>@<host> - <user> itself contains a literal "@",
+# e.g. "vanja_kom@staze.pss.rs", so it's parsed by splitting on the *last*
+# "@" rather than the first one). Set via `launchctl setenv PSS_RS_FTP_STAZE
+# '...'` (visible to background/non-shell-forked processes too, unlike a
+# plain `export`) or `export PSS_RS_FTP_STAZE=...` for just the current
+# shell.
 #
 # Usage:
-#   FTP_USER=... FTP_PASSWORD=... python3 scripts/sync_ftp.py [--dry-run]
+#   python3 scripts/sync_ftp.py [--dry-run]
 
 import hashlib
 import json
@@ -26,7 +31,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST_PATH = os.path.join(REPO_ROOT, ".ftp-sync-manifest.json")
 
 # not meant to be served on the live site / not useful there
-EXCLUDE_PREFIXES = [".gitignore", "LICENSE", "history/", "scripts/"]
+EXCLUDE_PREFIXES = [".gitignore", "LICENSE", "dataset/history/", "scripts/"]
 
 
 def deployable_files():
@@ -83,19 +88,30 @@ def upload(netrc_path, host, rel_path):
     )
 
 
-def main():
-    dry_run = "--dry-run" in sys.argv
-
-    host = os.environ.get("FTP_HOST", "ftp.pss.rs")
-    user = os.environ.get("FTP_USER")
-    password = os.environ.get("FTP_PASSWORD")
-    if not dry_run and (not user or not password):
+def credentials_from_env():
+    raw = os.environ.get("PSS_RS_FTP_STAZE")
+    if not raw:
         print(
-            "FTP_USER / FTP_PASSWORD not set - see ~/projects/agenda/LOCAL.md "
-            "for the staze.pss.rs credentials",
+            "PSS_RS_FTP_STAZE not set - launchctl setenv PSS_RS_FTP_STAZE "
+            "'ftp://<user>:<password>@<host>'",
             file=sys.stderr,
         )
         sys.exit(1)
+    without_scheme = raw[len("ftp://"):] if raw.startswith("ftp://") else raw
+    # rsplit on the last "@" - <user> contains its own "@" (an email-style
+    # FTP login), host/password never do
+    creds, host = without_scheme.rsplit("@", 1)
+    user, password = creds.split(":", 1)
+    return host, user, password
+
+
+def main():
+    dry_run = "--dry-run" in sys.argv
+
+    if dry_run:
+        host = user = password = None
+    else:
+        host, user, password = credentials_from_env()
 
     manifest = load_manifest()
     files = deployable_files()
