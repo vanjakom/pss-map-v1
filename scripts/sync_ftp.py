@@ -2,11 +2,14 @@
 # Uploads changed files from this repo to the staze.pss.rs FTP host.
 #
 # "Changed" is tracked locally, not by comparing against the remote host:
-# each deployed file's sha256 is kept in .ftp-sync-manifest.json (gitignored)
-# after a successful upload, and only files whose current hash differs from
-# that (or that were never uploaded) are sent. The deployable file set is
-# `git ls-files` minus EXCLUDE_PREFIXES below - so anything untracked or
-# gitignored is never uploaded, same as what's actually in the repo.
+# each deployed file's sha256 is kept in .ftp-sync-manifest.json (committed,
+# so deploy history - what changed on the live site and when - is visible in
+# git log/blame, not just local-machine state) after a successful upload,
+# and only files whose current hash differs from that (or that were never
+# uploaded) are sent. The deployable file set is `git ls-files` minus
+# EXCLUDE_PREFIXES below - so anything untracked or gitignored is never
+# uploaded, same as what's actually in the repo; the manifest itself is in
+# EXCLUDE_PREFIXES too, it's sync bookkeeping, not site content.
 #
 # Credentials are not stored in this repo (it's public) - read from the
 # PSS_RS_FTP_STAZE environment variable, a single full connection URL
@@ -31,7 +34,9 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST_PATH = os.path.join(REPO_ROOT, ".ftp-sync-manifest.json")
 
 # not meant to be served on the live site / not useful there
-EXCLUDE_PREFIXES = [".gitignore", "LICENSE", "dataset/history/", "scripts/"]
+EXCLUDE_PREFIXES = [
+    ".gitignore", "LICENSE", "dataset/history/", "scripts/", ".ftp-sync-manifest.json"
+]
 
 
 def deployable_files():
