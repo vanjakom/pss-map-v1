@@ -11,7 +11,7 @@
 # Credentials are not stored in this repo (it's public) - read from the
 # PSS_RS_FTP_STAZE environment variable, a single full connection URL
 # (ftp://<user>:<password>@<host> - <user> itself contains a literal "@",
-# e.g. "vanja_kom@staze.pss.rs", so it's parsed by splitting on the *last*
+# e.g. "user@staze.pss.rs", so it's parsed by splitting on the *last*
 # "@" rather than the first one). Set via `launchctl setenv PSS_RS_FTP_STAZE
 # '...'` (visible to background/non-shell-forked processes too, unlike a
 # plain `export`) or `export PSS_RS_FTP_STAZE=...` for just the current

@@ -176,10 +176,11 @@
 	    <a href="documentation/klub-tereni-spisak.html" target="_blank">списак терена по клубу</a><br/>
 	    <a href="documentation/predeli-spisak.html" target="_blank">списак предела</a><br/>
 	    </br>
-	    <a href="documentation/render.html?document=kpt-tereni" target="_blank">Терени</a><br/>
+	    <a href="documentation/render.html?document=kpt-tereni" target="_blank">КПТ терени</a><br/>
 	    <a href="documentation/render.html?document=iso-planic-planinski-vrhovi" target="_blank">Исо Планић - Планински врхови</a><br/>
 	    </br>
-	    <a href="documentation/render.html?document=staze-pss-rs" target="_blank">О staze.pss.rs</a><br/>
+	    <a href="documentation/render.html?document=staze-pss-rs" target="_blank">о staze.pss.rs</a><br/>
+	    <a href="documentation/render.html?document=parametri-aplikacije" target="_blank">параметри апликације</a><br/>
 	    <a href="documentation/render.html?document=prijavi-problem" target="_blank">пријави проблем</a><br/>
 	    <br/>
 	    верзија: <a href="documentation/render.html?document=verzija" target="_blank">2.0(20261218)</a><br/>
@@ -224,7 +225,7 @@
 	      }
 	  } catch (e) {}
       }
-      let addLayerInputFn = function(containerId, type, layer, name, onChangeFn, zoomable) {
+      let addLayerInputFn = function(containerId, type, layer, name, onChangeFn, zoomable, key) {
 	  let row = document.createElement("div")
 	  row.className = "layer_row"
 
@@ -250,7 +251,10 @@
 	  }
 
 	  document.getElementById(containerId).appendChild(row)
-	  layerInputs.push({input: input, layer: layer})
+	  // key is only set for layers that participate in the #layers= hash
+	  // param round-trip ( stateSetFn/stateResetFn below ) - base tile
+	  // layers and arbitrary user-uploaded tracks pass none
+	  layerInputs.push({input: input, layer: layer, key: key})
       }
       var baseLayers = []
       let addBaseLayerFn = function(layer, name) {
@@ -280,34 +284,40 @@
 	      map.attributionControl.addAttribution(data.attribution)
 	  }
       }
-      let addOverlayFn = function(layer, name, zoomable) {
+      let addOverlayFn = function(layer, name, key, zoomable) {
 	  addLayerInputFn("tereni_layers", "checkbox", layer, name, function(event) {
 	      if (event.target.checked) {
 		  layer.addTo(map)
 	      } else {
 		  map.removeLayer(layer)
 	      }
-	  }, !!zoomable)
+	      stateSetFn()
+	  }, !!zoomable, key)
       }
-      let addVrhoviOverlayFn = function(layer, name) {
+      let addVrhoviOverlayFn = function(layer, name, key) {
 	  addLayerInputFn("vrhovi_layers", "checkbox", layer, name, function(event) {
 	      if (event.target.checked) {
 		  layer.addTo(map)
 	      } else {
 		  map.removeLayer(layer)
 	      }
-	  }, true)
+	      stateSetFn()
+	  }, true, key)
       }
       // user-loaded gpx/geojson tracks, listed separately after "Терени"/
-      // "Исо Планић - Планински врхови"
-      let addTrackLayerFn = function(layer, name) {
+      // "Исо Планић - Планински врхови" - key is only set for trail gpx
+      // tracks ( "gpx-<ознака>", see loadTrailGpxFn ), left undefined for
+      // arbitrary user-uploaded files ( "Додај траг" ), which have no
+      // stable identifier to round-trip through the hash
+      let addTrackLayerFn = function(layer, name, key) {
 	  addLayerInputFn("track_layers", "checkbox", layer, name, function(event) {
 	      if (event.target.checked) {
 		  layer.addTo(map)
 	      } else {
 		  map.removeLayer(layer)
 	      }
-	  }, true)
+	      stateSetFn()
+	  }, true, key)
       }
       let syncLayersFn = function() {
 	  layerInputs.forEach(function(entry) {
@@ -405,7 +415,9 @@
       // zoom ( Leaflet opens a permanent tooltip automatically once its
       // layer is added to the map ), bypassing adjustTooltipFn's zoom
       // gate until the next zoomend - so re-assert it here right after
-      // addTo instead of waiting for that
+      // addTo instead of waiting for that. key "tereni" - on by default,
+      // see defaultLayerKeys/stateResetFn below, which is what actually
+      // adds it to the map on load now, not an unconditional addTo here
       addLayerInputFn("tereni_layers", "checkbox", trailsLayer, "Регистар планинарских терена", function(event) {
 	  if (event.target.checked) {
 	      trailsLayer.addTo(map)
@@ -413,8 +425,8 @@
 	  } else {
 	      map.removeLayer(trailsLayer)
 	  }
-      }, false)
-      trailsLayer.addTo(map)
+	  stateSetFn()
+      }, false, "tereni")
 
       // markers use "marker-body" property for popup html, same convention
       // as clj-geo.visualization.map/geojson-style-extended-layer
@@ -432,7 +444,7 @@
 	      }
 	  }
       })
-      addOverlayFn(nepravilnostiLayer, "Неправилности", true)
+      addOverlayFn(nepravilnostiLayer, "Неправилности", "nepravilnosti", true)
 
       // PSS administrative regions ( dataset/kpt-regije.geojson, copied
       // from dataset/pss.rs/website/regions.geojson - fetched live from
@@ -450,7 +462,7 @@
 	      layer.bindPopup(feature.properties.name)
 	  }
       })
-      addOverlayFn(kptRegijeLayer, "КПТ регије")
+      addOverlayFn(kptRegijeLayer, "КПТ регије", "kpt-regije")
 
       // PSS KPT predeli ( see osm-pss-integration.job.staze/extract-kpt-predeli
       // ), single layer/checkbox - "trails" property ( present only when
@@ -479,7 +491,7 @@
 	      layer.bindPopup(kptPredeliPopupFn(feature), {maxWidth: 220})
 	  }
       })
-      addOverlayFn(kptPredeliLayer, "КПТ предели", true)
+      addOverlayFn(kptPredeliLayer, "КПТ предели", "kpt-predeli", true)
 
       // iso_planic planinski vrhovi, one geojson/overlay per region ( see
       // osm-pss-integration.job.staze/extract-planinski-vrhovi ), slug
@@ -525,8 +537,23 @@
 	      }
 	  })
 	  vrhoviLayers[slug] = layer
-	  addVrhoviOverlayFn(layer, label)
+	  addVrhoviOverlayFn(layer, label, "vrhovi-" + slug)
       })
+
+      // keys for the #layers= hash param ( see stateSetFn/stateResetFn
+      // below ) - looked up through layerInputs itself rather than a
+      // hand-maintained table, so every addOverlayFn/addVrhoviOverlayFn/
+      // addTrackLayerFn call that passes a key ( including gpx-<ознака>
+      // trail tracks added later, at click/hash-apply time ) is covered
+      // automatically, with no separate list to keep in sync
+      let layerByKeyFn = function(key) {
+	  let entry = layerInputs.find(function(entry) { return entry.key == key })
+	  return entry != null ? entry.layer : null
+      }
+      // layers on by default when the hash has no #layers= of its own at
+      // all ( fresh load, or a hash that only sets e.g. #trail=... ) -
+      // only "tereni" ( trailsLayer ) right now
+      let defaultLayerKeys = ["tereni"]
 
       syncLayersFn()
 
@@ -824,6 +851,15 @@
 	  if (areaFilter != null) {
 	      hash += "&area=" + encodeURIComponent(areaFilter)
 	  }
+	  // every keyed, currently-active layer ( overlays plus loaded trail
+	  // gpx tracks - not arbitrary user-uploaded tracks, which have no
+	  // key ) round-trips through #layers=, same keys layerByKeyFn reads
+	  let activeLayerKeys = layerInputs
+	      .filter(function(entry) { return entry.key != null && map.hasLayer(entry.layer) })
+	      .map(function(entry) { return entry.key })
+	  if (activeLayerKeys.length > 0) {
+	      hash += "&layers=" + activeLayerKeys.join(",")
+	  }
 	  window.location.hash = hash
 	  console.log("state set: " + hash)
       }
@@ -835,6 +871,42 @@
 	      clubFilter = params["club"] != null ? params["club"] : null
 	      areaFilter = params["area"] != null ? params["area"] : null
 	      applyTrailFilterFn()
+
+	      // #layers=nepravilnosti,vrhovi-sumadija,gpx-3-22-2 - authoritative,
+	      // not additive: every keyed layer not listed is turned off too,
+	      // so a shared link reproduces exactly the layer set it was
+	      // generated from ( see stateSetFn ). when the hash has no
+	      // #layers= at all ( fresh load, or a hash that only sets e.g.
+	      // #trail=... ), defaultLayerKeys is used instead, so the
+	      // regular default-on layers ( trailsLayer ) still come up.
+	      // gpx-<ознака> is handled separately from layerByKeyFn's
+	      // already-built layers - it loads dataset/gpx/<ознака>.gpx on
+	      // demand, same as the info panel's "[додај траг на мапу]" link
+	      // ( addTrailGpxFn ); once loaded it registers its own
+	      // layerInputs entry under that same key, so a later turn-off
+	      // ( e.g. navigating to a hash without it ) works the same as
+	      // for any other layer
+	      let activeLayerKeys = params["layers"] != null ?
+		  params["layers"].split(",") : defaultLayerKeys
+	      activeLayerKeys.forEach(function(key) {
+		  if (key.indexOf("gpx-") == 0) {
+		      loadTrailGpxFn(key.substring(4))
+		      return
+		  }
+		  let layer = layerByKeyFn(key)
+		  if (layer != null) {
+		      layer.addTo(map)
+		  }
+	      })
+	      layerInputs.forEach(function(entry) {
+		  if (entry.key != null &&
+		      activeLayerKeys.indexOf(entry.key) < 0 &&
+		      map.hasLayer(entry.layer)) {
+		      map.removeLayer(entry.layer)
+		  }
+	      })
+	      syncLayersFn()
+	      adjustTooltipFn()
 
 	      // apply the explicit map position first ( if given ), then
 	      // select the trail. an explicit #map= means the trail
@@ -979,8 +1051,10 @@
 	  iconUrl: "https://vanjakom.github.io/trek-mate-pins/blue_and_grey/location.grey.png",
 	  iconSize: [25, 25]
       })
-      window.addTrailGpxFn = function(pssRef, event) {
-	  event.stopPropagation()
+      // shared between the info panel's click handler ( addTrailGpxFn, below )
+      // and the #layers=gpx-<oznaka> hash param ( stateResetFn ) - no event
+      // to stop here, that's only relevant to the inline onclick path
+      let loadTrailGpxFn = function(pssRef) {
 	  if (trailGpxLayers[pssRef] != null) {
 	      zoomToLayerFn(trailGpxLayers[pssRef])
 	      return
@@ -997,14 +1071,19 @@
 	  })
 	  layer.on("loaded", function(e) {
 	      trailGpxLayers[pssRef] = layer
-	      addTrackLayerFn(layer, "Траг " + pssRef + " терена")
+	      addTrackLayerFn(layer, "Траг " + pssRef + " терена", "gpx-" + pssRef)
 	      layer.addTo(map)
 	      syncLayersFn()
 	      zoomToLayerFn(layer)
+	      stateSetFn()
 	  })
 	  layer.on("error", function(e) {
 	      alert("Неуспело учитавање трага за " + pssRef)
 	  })
+      }
+      window.addTrailGpxFn = function(pssRef, event) {
+	  event.stopPropagation()
+	  loadTrailGpxFn(pssRef)
       }
 
       fetch("dataset/trails.geojson").then(
